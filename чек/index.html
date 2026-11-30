@@ -1,0 +1,2645 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#191a17" />
+    <meta name="description" content="Личный дневник чтения книги Марка Аврелия «Наедине с собой»." />
+    <title>Чистые дни — дневник чтения</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e4b574'/%3E%3Cpath d='M13 16h38v5H13zm3 8h32v5H16zm5 8h4v16h-4zm9 0h4v16h-4zm9 0h4v16h-4zM16 50h32v3H16z' fill='%23282a22'/%3E%3C/svg%3E"
+    />
+    <script>
+      // Файл можно открыть отдельно. Метаданные установки подключаем при размещении на сайте.
+      if (location.protocol !== 'file:') {
+        for (const [rel, href] of [
+          ['manifest', './manifest.webmanifest'],
+          ['apple-touch-icon', './icon-192.png'],
+        ]) {
+          const link = document.createElement('link');
+          link.rel = rel;
+          link.href = href;
+          document.head.append(link);
+        }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #181916;
+        --panel: #22231f;
+        --border: #393a31;
+        --ink: #f3efe3;
+        --muted: #b0afa1;
+        --gold: #e5b878;
+        --dim: #8e8f80;
+        --green: #9eb397;
+        --red: #c38576;
+        --serif: Georgia, 'Times New Roman', serif;
+        --sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 15px/1.5 var(--sans);
+        min-width: 280px;
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      button {
+        color: inherit;
+        cursor: pointer;
+      }
+      button:disabled {
+        cursor: default;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible {
+        outline: 2px solid #f4cd8e;
+        outline-offset: 4px;
+      }
+      button {
+        border: 0;
+        background: none;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .icon {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.55;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+        vertical-align: middle;
+      }
+      .wrap {
+        width: min(1184px, calc(100% - 88px));
+        margin-inline: auto;
+      }
+      .topbar {
+        border-bottom: 1px solid #34352e;
+        background: #1b1c19;
+      }
+      .top-inner {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        min-height: 77px;
+        gap: 15px;
+      }
+      .brand {
+        display: inline-flex;
+        justify-self: start;
+        align-items: center;
+        gap: 12px;
+        padding: 0;
+        white-space: nowrap;
+        font: 600 24px/1 var(--serif);
+        letter-spacing: -0.7px;
+      }
+      .brand-icon {
+        width: 38px;
+        height: 38px;
+        background: #e5b878;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        color: #302d22;
+      }
+      .brand-icon svg {
+        width: 25px;
+        height: 25px;
+      }
+      nav {
+        display: flex;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 12px;
+        border: 1px solid #393a32;
+        background: #20211c;
+      }
+      .nav-item {
+        border-radius: 8px;
+        color: #b8b8ab;
+        padding: 8px 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 550;
+        min-height: 36px;
+      }
+      .nav-item .icon {
+        width: 17px;
+        height: 17px;
+      }
+      .nav-item:hover,
+      .icon-btn:hover,
+      .soft-btn:hover {
+        background: #34352d;
+        color: var(--ink);
+      }
+      .nav-item[aria-current='page'] {
+        color: #f1d09c;
+        background: #3a352a;
+        box-shadow: inset 0 0 0 1px #544733;
+      }
+      .icon-btn {
+        padding: 0;
+        width: 40px;
+        height: 40px;
+        display: inline-grid;
+        place-items: center;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        color: #cbcbbe;
+      }
+      .settings-btn {
+        justify-self: end;
+      }
+      main {
+        padding-block: 36px 36px;
+      }
+      .intro {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin: 0 0 25px;
+      }
+      .date-line,
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.65px;
+        font-weight: 650;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .date-line {
+        color: var(--gold);
+        font-size: 11px;
+        letter-spacing: 1.55px;
+        margin-bottom: 8px;
+      }
+      .date-line .icon {
+        width: 15px;
+        height: 15px;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      blockquote,
+      figure {
+        margin: 0;
+      }
+      h1 {
+        font: normal clamp(35px, 3.8vw, 54px) / 1.13 var(--serif);
+        letter-spacing: -1.9px;
+      }
+      .book-label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .book-label strong {
+        display: block;
+        color: #dbd9cd;
+        font: normal 17px/1.5 var(--serif);
+      }
+      .book-label > .icon {
+        width: 30px;
+        height: 30px;
+        color: #b1a486;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.58fr) minmax(355px, 1fr);
+        grid-template-areas: 'hero reading' 'quote reading';
+        gap: 18px;
+        align-items: stretch;
+      }
+      .card {
+        border: 1px solid var(--border);
+        background: var(--panel);
+        border-radius: 18px;
+        box-shadow: 0 5px 16px #0e0e0b12;
+      }
+      .hero {
+        grid-area: hero;
+        overflow: hidden;
+        position: relative;
+        background: #24261f;
+        display: flex;
+        flex-direction: column;
+      }
+      .scene {
+        width: 100%;
+        height: clamp(240px, 21vw, 305px);
+        display: block;
+        position: relative;
+        background: #a8895a;
+        overflow: hidden;
+      }
+      .scene svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .scene::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        box-shadow: inset 0 -12px 25px #29261d1f;
+        pointer-events: none;
+      }
+      .hero-caption {
+        padding: 16px 21px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+        background: linear-gradient(110deg, #2c2d23, #24251f);
+      }
+      .sigil {
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        background: #37372a;
+        color: #d8b981;
+        border: 1px solid #53503b;
+      }
+      .sigil .icon {
+        width: 24px;
+        height: 24px;
+      }
+      .hero-caption .eyebrow {
+        color: #b6b5a1;
+        font-size: 9px;
+        letter-spacing: 1.5px;
+      }
+      .hero-caption h2 {
+        font: normal 26px/1.15 var(--serif);
+        margin-top: 3px;
+        letter-spacing: -0.5px;
+      }
+      .level-pill,
+      .record-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        white-space: nowrap;
+        font-size: 11px;
+        font-weight: 550;
+        border: 1px solid #514b37;
+        background: #343226;
+        color: #d9bd89;
+        border-radius: 20px;
+        padding: 4px 10px;
+      }
+      .level-pill {
+        margin-left: auto;
+      }
+      .quote {
+        grid-area: quote;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: 22px 28px 22px 31px;
+        background: linear-gradient(103deg, #e1d4b8, #e9dfc8 72%, #dfd2b7);
+        border: 1px solid #c9b894;
+        color: #3b382e;
+        border-radius: 17px;
+        box-shadow:
+          inset 5px 0 #c6b792,
+          inset 7px 0 #d9c9a9;
+      }
+      .quote::before {
+        content: '“';
+        position: absolute;
+        right: 13px;
+        top: -35px;
+        color: #81704c14;
+        font: 185px/1.5 Georgia;
+        z-index: -1;
+      }
+      .quote .eyebrow {
+        color: #6b5b3e;
+        font-size: 9px;
+      }
+      .quote .eyebrow .icon {
+        width: 15px;
+        height: 15px;
+      }
+      .quote blockquote {
+        font: italic 24px/1.27 var(--serif);
+        letter-spacing: -0.35px;
+        margin: 11px 0 12px;
+        max-width: 95%;
+      }
+      .quote figcaption {
+        font-size: 11px;
+        color: #665d4d;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .quote figcaption:before {
+        content: '';
+        width: 19px;
+        height: 1px;
+        background: #938363;
+      }
+      .reading {
+        grid-area: reading;
+        padding: 27px 27px 18px;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .section-title {
+        font: normal 23px/1.2 var(--serif);
+        letter-spacing: -0.45px;
+      }
+      .streak-label {
+        color: #c6c7b9;
+        font-size: 13px;
+        display: flex;
+        gap: 7px;
+        align-items: center;
+      }
+      .streak-label .icon {
+        color: var(--gold);
+        width: 18px;
+        height: 18px;
+      }
+      .record-pill {
+        border-color: #444438;
+        background: #2c2d25;
+        color: #c5c6b6;
+        font-size: 11px;
+      }
+      .record-pill .icon {
+        width: 13px;
+        height: 13px;
+        color: #c7af7e;
+      }
+      .count-row {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        margin: 9px 0 15px;
+      }
+      .count {
+        font: normal clamp(83px, 7vw, 106px) / 1 var(--serif);
+        color: var(--gold);
+        letter-spacing: -5px;
+      }
+      .count-unit {
+        font: normal 22px var(--serif);
+        color: #dad8cb;
+      }
+      .goal-text {
+        font-size: 12px;
+        color: #c4c4b8;
+        display: flex;
+        justify-content: space-between;
+        gap: 5px;
+      }
+      .goal-text b {
+        font-weight: 550;
+        color: #ead0a4;
+      }
+      .bar {
+        height: 6px;
+        border-radius: 10px;
+        background: #424237;
+        margin: 10px 0;
+        overflow: hidden;
+      }
+      .bar > span {
+        display: block;
+        height: 100%;
+        background: var(--gold);
+        border-radius: inherit;
+      }
+      .goal-caption {
+        color: #a6a798;
+        font-size: 11px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .goal-caption .icon {
+        width: 14px;
+        height: 14px;
+        color: #b0a387;
+      }
+      .section-rule {
+        border: 0;
+        border-top: 1px solid var(--border);
+        width: 100%;
+        margin: 23px 0;
+      }
+      .week-title {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .week-range {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .week {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 4px;
+        margin: 14px -3px 22px;
+      }
+      .week-day {
+        display: grid;
+        justify-items: center;
+        gap: 5px;
+        color: #aaa99b;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .day-dot {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        color: #b9b9ac;
+        background: #272822;
+        border: 1px dashed #525348;
+        border-radius: 50%;
+      }
+      .day-dot .icon {
+        width: 15px;
+      }
+      .week-day.current {
+        color: var(--gold);
+        font-weight: bold;
+      }
+      .current .day-dot {
+        background: #40392b;
+        border: 1.5px solid var(--gold);
+        color: var(--gold);
+      }
+      .current .day-dot:empty::after {
+        content: '';
+        width: 6px;
+        height: 6px;
+        background: var(--gold);
+        border-radius: 50%;
+      }
+      .missed .day-dot {
+        background: #3a2f28;
+        color: #c78d7c;
+        border: 1px solid #725548;
+      }
+      .done .day-dot {
+        background: #566a4f;
+        color: #ebf4dd;
+        border: 1px solid #788b69;
+      }
+      .current.done .day-dot {
+        outline: 1px solid var(--gold);
+        outline-offset: 2px;
+      }
+      .actions {
+        margin-top: auto;
+      }
+      .primary,
+      .soft-btn,
+      .danger-btn {
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        font-weight: 600;
+        font-size: 14px;
+        min-height: 44px;
+        padding: 10px 16px;
+      }
+      .primary {
+        background: #e8bc7e;
+        color: #29271e;
+        box-shadow: 0 3px 10px #0002;
+      }
+      .primary:hover {
+        background: #f1c98d;
+      }
+      .primary:active {
+        transform: translateY(1px);
+      }
+      .primary:disabled {
+        opacity: 0.55;
+      }
+      .mark-btn {
+        width: 100%;
+        min-height: 49px;
+      }
+      .photo-hint {
+        margin: 8px 0 0;
+        text-align: center;
+        color: #b0afa0;
+        font-size: 11px;
+      }
+      .reminder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        color: #c8c6b8;
+        font-size: 12px;
+        padding: 11px 6px 5px;
+        margin: 13px auto 0;
+      }
+      .reminder:hover,
+      .text-btn:hover {
+        color: var(--gold);
+      }
+      .reminder .icon {
+        width: 15px;
+        height: 15px;
+      }
+      .checked {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        text-align: left;
+        gap: 12px;
+        border-radius: 12px;
+        border: 1px solid #526347;
+        padding: 9px;
+        background: #30382b;
+        color: #dce7cf;
+      }
+      .checked img {
+        width: 43px;
+        height: 48px;
+        object-fit: cover;
+        border-radius: 5px;
+      }
+      .checked small {
+        display: block;
+        font-weight: 400;
+        color: #bcc9b1;
+      }
+      .checked > .icon {
+        margin-left: auto;
+        width: 17px;
+      }
+      .text-btn {
+        color: var(--gold);
+        font-size: 13px;
+        padding: 8px;
+      }
+      .share-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 5px auto 0;
+      }
+      .milestone-strip {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: 22px;
+        padding: 19px 22px;
+        border: 1px solid #35362e;
+        border-radius: 14px;
+        background: #1e1f1b;
+      }
+      .milestone-heading {
+        white-space: nowrap;
+        font: normal 18px var(--serif);
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .milestone-heading .icon {
+        color: #bbae8b;
+      }
+      .mile-list {
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        flex: 1;
+        gap: 8px;
+      }
+      .mile {
+        color: #a6a697;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .mile .icon {
+        width: 17px;
+        height: 17px;
+        color: #919181;
+      }
+      .mile.earned,
+      .mile.earned .icon {
+        color: var(--gold);
+      }
+      .milestone-strip > .text-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .text-btn .icon {
+        width: 16px;
+        height: 16px;
+      }
+      .calendar-card,
+      .activity-card,
+      .awards-card {
+        padding: 26px;
+      }
+      .month-name {
+        font: normal 27px var(--serif);
+        text-transform: capitalize;
+      }
+      .month-actions {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+      }
+      .month-actions .icon-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+      }
+      .calendar {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 7px;
+        margin-top: 20px;
+      }
+      .cal-head {
+        text-align: center;
+        color: var(--muted);
+        font-size: 11px;
+        text-transform: uppercase;
+        padding: 7px;
+      }
+      .cal-day {
+        position: relative;
+        min-height: 65px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9px;
+        border: 1px solid #414236;
+        background: #2b2c26;
+        color: #b5b5a6;
+        font-size: 17px;
+      }
+      .cal-day.past {
+        border-color: #514039;
+        background: #322b25;
+        color: #d3aaa0;
+      }
+      .cal-day.logged {
+        color: #d9e8d1;
+        background: #374333;
+        border-color: #485c43;
+      }
+      .cal-day.today {
+        outline: 1.5px solid var(--gold);
+        outline-offset: -1px;
+        color: var(--gold);
+      }
+      .cal-day.logged .icon {
+        position: absolute;
+        right: 7px;
+        bottom: 7px;
+        width: 13px;
+        height: 13px;
+      }
+      .cal-day.future {
+        opacity: 0.6;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 20px;
+      }
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .key {
+        width: 9px;
+        height: 9px;
+        border-radius: 3px;
+        background: #626357;
+      }
+      .key.logged {
+        background: #93a685;
+      }
+      .key.past {
+        background: #ba8170;
+      }
+      .key.today {
+        border: 1px solid var(--gold);
+        background: transparent;
+      }
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .metric {
+        padding: 20px 24px;
+      }
+      .metric span {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .metric .icon {
+        color: var(--gold);
+        width: 17px;
+        height: 17px;
+      }
+      .metric strong {
+        display: block;
+        font: normal 44px/1.2 var(--serif);
+        color: var(--gold);
+        margin-top: 9px;
+      }
+      .activity-card,
+      .awards-card {
+        margin-top: 17px;
+      }
+      .detail {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .heat-scroll {
+        overflow: auto;
+        padding: 2px 0 5px;
+        margin-top: 18px;
+      }
+      .heat {
+        display: grid;
+        grid-template-rows: repeat(7, 1fr);
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+        gap: 4px;
+        min-width: 235px;
+        max-width: 810px;
+      }
+      .heat-cell {
+        height: 14px;
+        border-radius: 3px;
+        background: #3b3d33;
+        border: 0;
+        padding: 0;
+      }
+      .heat-cell.logged {
+        background: #9aaa82;
+      }
+      .heat-cell.future {
+        background: transparent;
+      }
+      .heat-cell.today {
+        outline: 1px solid var(--gold);
+        outline-offset: -1px;
+      }
+      .award-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .award {
+        padding: 15px 10px;
+        display: flex;
+        gap: 11px;
+        align-items: center;
+        border: 1px solid #3b3c33;
+        border-radius: 10px;
+      }
+      .award-medal {
+        width: 32px;
+        color: #939488;
+        flex-shrink: 0;
+      }
+      .award-medal .icon {
+        width: 31px;
+        height: 31px;
+      }
+      .award strong {
+        font: normal 16px var(--serif);
+      }
+      .award small {
+        display: block;
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+      .award.earned {
+        background: #393528;
+        border-color: #594d35;
+      }
+      .award.earned .award-medal {
+        color: var(--gold);
+      }
+      dialog {
+        width: min(410px, calc(100% - 30px));
+        border: 1px solid #555447;
+        color: var(--ink);
+        background: #262721;
+        padding: 25px;
+        border-radius: 17px;
+        box-shadow: 0 20px 90px #0007;
+        max-height: 85dvh;
+        overflow: auto;
+      }
+      dialog::backdrop {
+        background: #0b0c09b8;
+        backdrop-filter: blur(4px);
+      }
+      dialog h2 {
+        font: normal 26px var(--serif);
+        margin-right: 32px;
+      }
+      dialog p {
+        font-size: 14px;
+        color: #c9c8b9;
+        margin: 17px 0;
+      }
+      dialog .close {
+        position: absolute;
+        right: 14px;
+        top: 15px;
+        border: 0;
+        width: 31px;
+        height: 31px;
+      }
+      .modal-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 20px;
+      }
+      .soft-btn {
+        border: 1px solid #505044;
+        background: #303128;
+      }
+      .danger-btn {
+        background: #46332b;
+        color: #efbcaa;
+        border: 1px solid #694c40;
+      }
+      .setting {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 55px;
+        gap: 14px;
+        padding: 9px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .switch {
+        appearance: none;
+        flex: none;
+        width: 39px;
+        height: 23px;
+        border: 1px solid #646457;
+        background: #373931;
+        border-radius: 20px;
+        cursor: pointer;
+        position: relative;
+      }
+      .switch:before {
+        content: '';
+        position: absolute;
+        left: 3px;
+        top: 3px;
+        width: 15px;
+        height: 15px;
+        background: #babbae;
+        border-radius: 50%;
+      }
+      .switch:checked {
+        background: #d8af72;
+        border-color: #d8af72;
+      }
+      .switch:checked:before {
+        background: #332f24;
+        transform: translateX(15px);
+      }
+      .setting time,
+      .time-input {
+        color: var(--gold);
+      }
+      .time-input {
+        background: #303128;
+        border: 1px solid #575748;
+        border-radius: 6px;
+        padding: 6px;
+      }
+      .photo-preview {
+        display: block;
+        max-height: 55vh;
+        object-fit: contain;
+        max-width: 100%;
+        margin: 18px auto 0;
+        border-radius: 8px;
+      }
+      .toast {
+        position: fixed;
+        z-index: 5;
+        left: 50%;
+        bottom: 22px;
+        transform: translateX(-50%);
+        border: 1px solid #706044;
+        background: #37352a;
+        color: #f7e5c4;
+        padding: 12px 18px;
+        border-radius: 12px;
+        font-size: 14px;
+        box-shadow: 0 5px 30px #0004;
+        max-width: min(90vw, 540px);
+        width: max-content;
+      }
+      .toast:empty {
+        display: none;
+      }
+      .toast.unlocked:not(:empty) {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        animation: medal-in 0.55s ease-out;
+      }
+      .toast.unlocked .icon {
+        color: var(--gold);
+        width: 23px;
+        height: 23px;
+      }
+      @keyframes medal-in {
+        from {
+          opacity: 0;
+          bottom: 15px;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .confetti {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 4;
+      }
+      @keyframes count-in {
+        from {
+          transform: translateY(8px) scale(0.9);
+          opacity: 0.2;
+        }
+        to {
+          transform: none;
+          opacity: 1;
+        }
+      }
+      @keyframes walk {
+        0% {
+          transform: translate(-10px, 1px);
+        }
+        35% {
+          transform: translate(-5px, -3px);
+        }
+        65% {
+          transform: translate(-2px, 1px);
+        }
+        100% {
+          transform: none;
+        }
+      }
+      .celebrate .count,
+      .earned-new {
+        animation: count-in 0.65s ease-out;
+      }
+      .celebrate .walker {
+        animation: walk 0.9s ease-in-out;
+      }
+      @media (min-width: 1500px) {
+        main {
+          padding-top: 46px;
+        }
+        .intro {
+          margin-bottom: 30px;
+        }
+      }
+      @media (max-width: 980px) {
+        .wrap {
+          width: calc(100% - 48px);
+        }
+        .layout {
+          grid-template-columns: minmax(0, 1.3fr) minmax(316px, 1fr);
+          gap: 14px;
+        }
+        .reading {
+          padding: 21px 19px 16px;
+        }
+        .quote {
+          padding: 20px 22px;
+        }
+        .quote blockquote {
+          font-size: 22px;
+        }
+        .milestone-strip {
+          gap: 10px;
+          padding: 15px;
+        }
+        .mile {
+          font-size: 11px;
+        }
+        .brand {
+          font-size: 21px;
+        }
+        .nav-item {
+          padding-inline: 11px;
+        }
+      }
+      @media (max-width: 720px) {
+        .wrap {
+          width: calc(100% - 32px);
+        }
+        .top-inner {
+          min-height: 62px;
+          grid-template-columns: 1fr auto;
+        }
+        .brand-icon {
+          width: 32px;
+          height: 32px;
+          border-radius: 8px;
+        }
+        .brand-icon svg {
+          width: 22px;
+        }
+        .brand {
+          font-size: 21px;
+          gap: 9px;
+        }
+        .settings-btn {
+          width: 35px;
+          height: 35px;
+        }
+        .topbar nav {
+          position: fixed;
+          z-index: 3;
+          inset: auto 0 0;
+          justify-content: space-around;
+          gap: 0;
+          border: 0;
+          border-top: 1px solid #44453a;
+          border-radius: 0;
+          padding: 5px 6px max(5px, env(safe-area-inset-bottom));
+          background: #20211df7;
+        }
+        .nav-item {
+          flex: 1;
+          flex-direction: column;
+          gap: 3px;
+          font-size: 10px;
+          line-height: 1.3;
+          min-height: 45px;
+          padding: 5px;
+        }
+        .nav-item .icon {
+          width: 19px;
+          height: 19px;
+        }
+        .nav-item[aria-current='page'] {
+          background: transparent;
+          box-shadow: none;
+          color: var(--gold);
+        }
+        main {
+          padding: 24px 0 88px;
+        }
+        .intro {
+          margin-bottom: 18px;
+        }
+        .date-line {
+          font-size: 9px;
+          letter-spacing: 1.3px;
+        }
+        .book-label {
+          display: none;
+        }
+        h1 {
+          letter-spacing: -1.2px;
+          font-size: clamp(31px, 7.8vw, 41px);
+        }
+        .layout {
+          grid-template-columns: 1fr;
+          grid-template-areas: 'hero' 'quote' 'reading';
+          gap: 13px;
+        }
+        .scene {
+          height: clamp(182px, 48vw, 272px);
+        }
+        .hero-caption {
+          padding: 12px 15px;
+        }
+        .hero-caption h2 {
+          font-size: 22px;
+        }
+        .sigil {
+          width: 36px;
+          height: 36px;
+        }
+        .quote {
+          padding: 18px 22px;
+        }
+        .quote blockquote {
+          font-size: 21px;
+        }
+        .reading {
+          padding: 22px 21px 15px;
+        }
+        .count {
+          font-size: 88px;
+        }
+        .week {
+          margin-bottom: 20px;
+        }
+        .milestone-strip {
+          flex-wrap: wrap;
+          justify-content: space-between;
+        }
+        .milestone-heading {
+          font-size: 16px;
+        }
+        .mile-list {
+          order: 3;
+          flex: 0 0 100%;
+          min-width: 0;
+          justify-content: space-between;
+        }
+        .mile {
+          flex-direction: column;
+          gap: 4px;
+        }
+        .milestone-strip > .text-btn {
+          font-size: 11px;
+          padding: 4px;
+        }
+        .calendar-card,
+        .activity-card,
+        .awards-card {
+          padding: 16px;
+        }
+        .calendar {
+          gap: 4px;
+        }
+        .cal-day {
+          min-height: 43px;
+          font-size: 14px;
+        }
+        .cal-day.logged .icon {
+          width: 10px;
+          height: 10px;
+          right: 2px;
+          bottom: 2px;
+        }
+        .month-name {
+          font-size: 22px;
+        }
+        .legend {
+          gap: 9px;
+        }
+        .metric-grid {
+          gap: 6px;
+        }
+        .metric {
+          padding: 12px 8px;
+          border-radius: 12px;
+        }
+        .metric span {
+          align-items: flex-start;
+          font-size: 11px;
+          gap: 5px;
+          line-height: 1.3;
+          min-height: 29px;
+        }
+        .metric .icon {
+          width: 13px;
+          height: 13px;
+        }
+        .metric strong {
+          font-size: 32px;
+          margin-top: 5px;
+        }
+        .award-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 6px;
+        }
+        .award {
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 12px;
+        }
+        .toast {
+          bottom: calc(68px + env(safe-area-inset-bottom));
+        }
+        .section-title {
+          font-size: 21px;
+        }
+        .heat-cell {
+          height: 12px;
+        }
+      }
+      @media (max-width: 360px) {
+        .wrap {
+          width: calc(100% - 20px);
+        }
+        .reading {
+          padding-inline: 14px;
+        }
+        .day-dot {
+          width: 28px;
+          height: 28px;
+        }
+        .mile .icon {
+          display: none;
+        }
+        .week-range {
+          font-size: 10px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap top-inner">
+        <button class="brand" data-tab="today" aria-label="Чистые дни, на главную">
+          <span class="brand-icon" aria-hidden="true"
+            ><svg
+              viewBox="0 0 32 32"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            >
+              <path d="M4 5h24M5 8h22M7 11h18M10 14v11m4-11v11m4-11v11m4-11v11M7 28h18" />
+              <path d="M8 8c-5 0-5 6-1 6 2 0 3-2 2-3m15-3c5 0 5 6 1 6-2 0-3-2-2-3" /></svg></span
+          >Чистые дни
+        </button>
+        <nav aria-label="Основная навигация">
+          <button class="nav-item" data-tab="today"><i data-icon="sun"></i>Сегодня</button>
+          <button class="nav-item" data-tab="calendar"><i data-icon="calendar"></i>Календарь</button>
+          <button class="nav-item" data-tab="stats"><i data-icon="chart"></i>Статистика</button>
+        </nav>
+        <button id="settings" class="icon-btn settings-btn" aria-label="Настройки" title="Настройки">
+          <i data-icon="settings"></i>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <div class="date-line"><i data-icon="calendar"></i><span id="date"></span></div>
+          <h1 id="page-title"></h1>
+        </div>
+        <div class="book-label">
+          <i data-icon="book"></i>
+          <div><strong>Наедине с собой</strong>Марк Аврелий</div>
+        </div>
+      </div>
+      <section id="today" aria-label="Сегодня">
+        <div class="layout">
+          <figure class="card hero">
+            <div id="scene" class="scene"></div>
+            <figcaption class="hero-caption">
+              <span class="sigil"><i data-icon="compass"></i></span>
+              <div>
+                <span class="eyebrow">Ваш герой</span>
+                <h2 id="hero-name"></h2>
+              </div>
+              <span id="level" class="level-pill"></span>
+            </figcaption>
+          </figure>
+          <figure class="quote">
+            <div class="eyebrow"><i data-icon="book"></i>Цитата дня</div>
+            <blockquote id="quote"></blockquote>
+            <figcaption id="source"></figcaption>
+          </figure>
+          <section class="card reading" aria-label="Отметка дня">
+            <div class="row">
+              <span class="streak-label"><i data-icon="flame"></i>Текущая серия</span
+              ><span class="record-pill"><i data-icon="trophy"></i><span id="record"></span></span>
+            </div>
+            <div class="count-row">
+              <span id="count" class="count">0</span><span id="unit" class="count-unit">дней подряд</span>
+            </div>
+            <div class="goal-text"><span id="goal"></span><b id="fraction"></b></div>
+            <div id="progress" class="bar" role="progressbar" aria-label="Прогресс до медали">
+              <span></span>
+            </div>
+            <div class="goal-caption"><i data-icon="medal"></i><span id="goal-caption"></span></div>
+            <hr class="section-rule" />
+            <div class="row">
+              <h2 class="week-title">Эта неделя</h2>
+              <span class="week-range" id="week-range"></span>
+            </div>
+            <div id="week" class="week"></div>
+            <div class="actions">
+              <button id="mark" class="primary mark-btn">
+                <i data-icon="camera"></i><span>Отметить чистый день</span>
+              </button>
+              <input id="camera" type="file" accept="image/*" capture="environment" hidden />
+              <p class="photo-hint" id="photo-hint">Сфотографируйте прочитанную страницу</p>
+              <button id="checked" class="checked" hidden></button>
+              <button id="share" class="text-btn share-btn" hidden>
+                <i data-icon="share"></i>Поделиться рекордом
+              </button>
+              <button id="reminder" class="reminder"><i data-icon="bell"></i><span></span></button>
+            </div>
+          </section>
+        </div>
+        <div class="milestone-strip">
+          <h2 class="milestone-heading"><i data-icon="laurel"></i>Вехи пути</h2>
+          <div class="mile-list" id="miles"></div>
+          <button id="all-awards" class="text-btn">Все достижения<i data-icon="arrow"></i></button>
+        </div>
+      </section>
+      <section id="calendar" hidden aria-label="Календарь">
+        <div class="card calendar-card">
+          <div class="row">
+            <h2 id="month-name" class="month-name"></h2>
+            <div class="month-actions">
+              <button id="month-now" class="text-btn" hidden>Сегодня</button
+              ><button id="month-prev" class="icon-btn" aria-label="Предыдущий месяц">
+                <i data-icon="left"></i></button
+              ><button id="month-next" class="icon-btn" aria-label="Следующий месяц">
+                <i data-icon="right"></i>
+              </button>
+            </div>
+          </div>
+          <div id="month-grid" class="calendar"></div>
+          <div class="legend">
+            <span><i class="key logged"></i>Отмечено</span><span><i class="key past"></i>Пропущено</span
+            ><span><i class="key today"></i>Сегодня</span><span><i class="key"></i>Впереди</span>
+          </div>
+        </div>
+      </section>
+      <section id="stats" hidden aria-label="Статистика">
+        <div id="metrics" class="metric-grid"></div>
+        <div class="card activity-card">
+          <div class="row">
+            <h2 class="section-title">Карта чтения</h2>
+            <span class="detail">20 недель</span>
+          </div>
+          <div class="heat-scroll"><div class="heat" id="heat"></div></div>
+          <div id="heat-period" class="detail"></div>
+        </div>
+        <div id="awards-section" class="card awards-card">
+          <div class="row">
+            <h2 class="section-title">Достижения</h2>
+            <span id="awards-total" class="detail"></span>
+          </div>
+          <div id="awards" class="award-list"></div>
+        </div>
+      </section>
+    </main>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <button class="icon-btn close" id="close" aria-label="Закрыть"><i data-icon="x"></i></button>
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-body"></div>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <canvas class="confetti" id="confetti" aria-hidden="true" hidden></canvas>
+    <script>
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+      const icons = {
+        sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+        calendar:
+          '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-14 4h2m3 0h2"/>',
+        chart: '<path d="M4 20h17M6 16v-5m6 5V4m6 12V8"/>',
+        settings:
+          '<path d="m9.5 3 .6-1h3.8l.6 2 2 .9 2-.5 1.9 3.2-1.4 1.6.1 2.4 1.5 1.5-1.8 3.3-2.2-.3-2 1.3-.4 2h-4l-.6-2-2-1-2 .4-2-3.3 1.5-1.6v-2.3L3.6 8.2l2-3.3 1.9.5 2-1z" transform="translate(0 1)"/><circle cx="12" cy="12" r="3"/>',
+        book: '<path d="M12 6C8.5 3.5 5 4 2 4.7v14c3-.9 6.5-1 10 1.5 3.5-2.5 7-2.4 10-1.5v-14C19 4 15.5 3.5 12 6zm0 0v14"/>',
+        compass: '<circle cx="12" cy="12" r="9"/><path d="m15.8 7.5-2.2 6.2-5.7 2.5 2.2-6.1z"/>',
+        flame:
+          '<path d="M13 2c1 6-4 6.7-3 11-2-.9-3-2.8-2.5-5C4 11 3 14.5 4.5 18c2.5 5.7 12.7 5.2 14.8-1 1.1-3.3-.2-7.9-2.8-10 .1 2-1 3.8-2 4.6C16.2 7.5 15 4 13 2Z"/>',
+        trophy:
+          '<path d="M7 3h10v5c0 3-2 6-5 6s-5-3-5-6zm0 2H3v2c0 3 2 4 5 4m9-6h4v2c0 3-2 4-5 4m-4 3v5m-4 2h8m-6-2h4"/>',
+        medal:
+          '<circle cx="12" cy="9" r="6"/><path d="m8 14-1.5 7 4-2 1.5 2 1.5-2 4 2-1.5-7m-6-5 1.5 1.5L14 8"/>',
+        camera:
+          '<path d="M3 8a2 2 0 0 1 2-2h3l1.5-2h5L16 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.7"/>',
+        bell: '<path d="M5 17h14c-2-2-2-4-2-7a5 5 0 0 0-10 0c0 3 0 5-2 7Zm5 3c1 1.5 3 1.5 4 0M12 3V2"/>',
+        laurel:
+          '<path d="M12 20C6 18 3 13 4 7m8 13c6-2 9-7 8-13M5 12C2 12 2 9 2 8c2 0 3 2 3 4Zm2 4c-3 0-4-2-4-4 2 .5 4 2 4 4Zm12-4c3 0 3-3 3-4-2 0-3 2-3 4Zm-2 4c3 0 4-2 4-4-2 .5-4 2-4 4ZM5 9c-1-3 0-5 2-7 1 3 0 5-2 7Zm14 0c1-3 0-5-2-7-1 3 0 5 2 7Z"/>',
+        arrow: '<path d="M4 12h15m-5-5 5 5-5 5"/>',
+        right: '<path d="m9 6 6 6-6 6"/>',
+        left: '<path d="m15 6-6 6 6 6"/>',
+        share: '<path d="M5 12v8h14v-8M12 15V3m-4 4 4-4 4 4"/>',
+        check: '<path d="m5 12 4.5 4.5L19 7"/>',
+        x: '<path d="m6 6 12 12M6 18 18 6"/>',
+        minus: '<path d="M7 12h10"/>',
+        leaf: '<path d="M4 18C2 10 8 4 20 3c0 12-5 18-14 15m-2 3L15 9"/>',
+      };
+      function icon(name) {
+        return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg>`;
+      }
+      document.querySelectorAll('[data-icon]').forEach((node) => (node.outerHTML = icon(node.dataset.icon)));
+
+      // Авторские переводы коротких фрагментов «Наедине с собой» по изданию Джорджа Лонга.
+      // Источник: classics.mit.edu/Antoninus/meditations.html, книги II, IV, V и VI.
+      const quotes = [
+        ['Мы созданы для совместного труда, как ноги, как руки, как веки.', 'II'],
+        ['Не совершай ни одного поступка без цели.', 'IV'],
+        ['Нигде человек не найдёт более тихого и спокойного убежища, чем в собственной душе.', 'IV'],
+        ['Люби то скромное искусство, которому ты научился, и находи в нём опору.', 'IV'],
+        ['Всё лишь на один день — и то, что помнит, и то, о чём помнят.', 'IV'],
+        ['Время — река событий, стремительный поток.', 'IV'],
+        ['Ничто для меня не рано и не поздно, если для тебя, вселенная, оно вовремя.', 'IV'],
+        ['Посмотри, как подходит тебе жизнь доброго человека.', 'IV'],
+        ['Когда утром трудно вставать, скажи себе: я встаю, чтобы сделать дело человека.', 'V'],
+        ['Душа окрашивается в цвет привычных мыслей.', 'V'],
+        ['То, что преграждало путь, само помогает идти.', 'V'],
+        ['Чем сейчас занята моя душа? Задавай себе этот вопрос при всяком случае.', 'V'],
+        ['Лучший способ ответить обидчику — не стать похожим на него.', 'VI'],
+        ['Всматривайся в самую суть вещей.', 'VI'],
+        ['Всё настоящее — лишь точка в вечности.', 'VI'],
+        ['Хочешь порадоваться — подумай о достоинствах тех, с кем живёшь.', 'VI'],
+        ['Приучай себя внимательно слушать другого.', 'VI'],
+        ['Что не приносит пользы рою, не приносит пользы и пчеле.', 'VI'],
+      ];
+      const cheers = [
+        'Так держать!',
+        'Ещё одна страница позади!',
+        'Ещё один день победы!',
+        'Хороший шаг, путник!',
+        'Сегодня вы сдержали слово!',
+        'Страница прочитана!',
+        'День за днём!',
+        'Ещё один шаг к мудрости!',
+        'Вы нашли время для книги!',
+        'Путь продолжается!',
+        'Сегодняшняя страница — ваша!',
+        'Есть повод гордиться собой!',
+      ];
+      const milestones = [7, 14, 30, 50, 100];
+      const names = ['Странник', 'Ученик', 'Искатель', 'Философ', 'Наставник', 'Мудрец'];
+      const romans = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+      const weekdays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+      const awards = [
+        ['first', 'Первая страница', 'Отметить первый день', 'book', 1, 'total'],
+        ...milestones.map((n, i) => ['streak' + n, names[i + 1], `${n} дней подряд`, 'medal', n, 'record']),
+        ['pages10', 'Читатель', 'Сфотографировать 10 страниц', 'camera', 10, 'total'],
+        ['pages30', 'Книголюб', 'Сфотографировать 30 страниц', 'book', 30, 'total'],
+        ['week', 'Целая неделя', '7 дней без пропусков', 'leaf', 7, 'record'],
+        ['month', 'Целый месяц', '30 дней без пропусков', 'laurel', 30, 'record'],
+      ];
+      const STORE = 'chistye-dni.v1';
+      const baseSettings = { sound: true, remind: false, time: '21:00', lastNotice: '', nextReminderDay: '' };
+      const dayFormat = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+      const pad = (number) => String(number).padStart(2, '0');
+      const keyOf = (date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+      const nowKey = () => keyOf(new Date());
+      // Полдень и календарная арифметика сохраняют правильные даты при переходах на летнее время.
+      function dateOf(key) {
+        const [y, m, d] = key.split('-').map(Number);
+        return new Date(y, m - 1, d, 12);
+      }
+      function offset(key, n) {
+        const date = dateOf(key);
+        date.setDate(date.getDate() + n);
+        return keyOf(date);
+      }
+      function monday(key) {
+        return offset(key, -((dateOf(key).getDay() + 6) % 7));
+      }
+      function daysWord(n) {
+        if (n % 100 >= 11 && n % 100 <= 14) return 'дней';
+        if (n % 10 === 1) return 'день';
+        return n % 10 >= 2 && n % 10 <= 4 ? 'дня' : 'дней';
+      }
+      function quoteFor(key) {
+        const [year, month, day] = key.split('-').map(Number);
+        const ordinal = (Date.UTC(year, month - 1, day) - Date.UTC(year, 0, 1)) / 86400000 + 1;
+        return quotes[(ordinal * 7 + 3) % quotes.length];
+      }
+      function fresh() {
+        return { days: {}, record: 0, settings: { ...baseSettings }, achievements: [] };
+      }
+      function readState() {
+        const raw = localStorage.getItem(STORE);
+        if (!raw) return fresh();
+        const data = JSON.parse(raw);
+        if (!data || !data.days || typeof data.days !== 'object' || Array.isArray(data.days))
+          throw new Error('Не удалось прочитать дневник. Проверьте доступ к хранилищу браузера.');
+        const settings = { ...baseSettings, ...data.settings };
+        if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(settings.time)) settings.time = baseSettings.time;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(settings.nextReminderDay)) settings.nextReminderDay = '';
+        return { ...fresh(), ...data, settings };
+      }
+      function series(days, key) {
+        let count = 0;
+        for (let cursor = days[key] ? key : offset(key, -1); days[cursor]; cursor = offset(cursor, -1))
+          count++;
+        return count;
+      }
+      function updateAwards(data) {
+        let previous = '',
+          run = 0,
+          best = 0;
+        const keys = Object.keys(data.days).sort();
+        for (const key of keys) {
+          run = previous && offset(previous, 1) === key ? run + 1 : 1;
+          best = Math.max(best, run);
+          previous = key;
+        }
+        data.record = best;
+        data.achievements = awards
+          .filter(([, , , , amount, by]) => (by === 'total' ? keys.length : best) >= amount)
+          .map((a) => a[0]);
+        return data;
+      }
+      let state = fresh(),
+        tab = 'today',
+        shownMonth = nowKey().slice(0, 7),
+        renderedDay = '',
+        artLevel = -1;
+      let storageIssue = '',
+        loading = false,
+        midnightTimer,
+        reminderTimer,
+        toastTimer,
+        dialogDay = '',
+        audioContext,
+        sharing = false;
+      try {
+        state = updateAwards(readState());
+      } catch (error) {
+        storageIssue = error.message;
+      }
+      // Каждая запись заново читает дневник под общей для вкладок блокировкой.
+      // localStorage обновляется одним вызовом. При нехватке места состояние на экране не меняется.
+      async function mutate(edit) {
+        function apply() {
+          const next = readState();
+          updateAwards(next);
+          const result = edit(next);
+          updateAwards(next);
+          localStorage.setItem(STORE, JSON.stringify(next));
+          state = next;
+          return result;
+        }
+        const result = navigator.locks ? await navigator.locks.request(STORE, apply) : apply();
+        render();
+        return result;
+      }
+
+      // Иллюстрация выполнена прямо в SVG. Рельеф, штриховка и деревья повторяемы.
+      function seeded(seed) {
+        let n = seed;
+        return () => {
+          n = (n * 1664525 + 1013904223) >>> 0;
+          return n / 4294967296;
+        };
+      }
+      function landscape(level) {
+        const rand = seeded(57);
+        const skies = [
+          ['#ad9679', '#f2ca8b'],
+          ['#b59672', '#f5d493'],
+          ['#979e8e', '#e7c783'],
+          ['#9b9094', '#efbb85'],
+          ['#8d9e9a', '#f0c995'],
+          ['#909b8d', '#fcdaa1'],
+        ];
+        const [sky, horizon] = skies[level];
+        function cypress(x, y, h, tone) {
+          const w = h * 0.105;
+          const edge = [];
+          for (let i = 0; i < 34; i++) {
+            const f = i / 33;
+            const width = w * Math.pow(Math.sin(Math.PI * f), 0.7) * (0.68 + rand() * 0.32);
+            edge.push([width * (1 + 0.24 * f), h * f]);
+          }
+          const sides = [
+            ...edge.map(([a, b]) => `${a.toFixed(1)},${b.toFixed(1)}`),
+            ...edge.reverse().map(([a, b]) => `${(-a * 0.89).toFixed(1)},${b.toFixed(1)}`),
+          ];
+          return `<g transform="translate(${x} ${y - h})"><path d="M0 ${h * 0.8}v${h * 0.24}" stroke="${tone}" stroke-width="${Math.max(1, w * 0.26)}"/><path d="M${sides.join('L')}Z" fill="${tone}"/><path d="M0 ${h * 0.11}Q${-w * 0.7} ${h * 0.66} 0 ${h * 0.93}" fill="none" stroke="#bfa673" stroke-opacity=".27" stroke-width=".8"/></g>`;
+        }
+        function temple(x, y, s) {
+          let columns = '';
+          for (let i = 0; i < 7; i++) {
+            const left = 8 + i * 12;
+            columns += `<path d="M${left} 0h7l-1 3 .6 25h-6.3l.7-25z" fill="#6d6850"/><path d="M${left + 1.6} 2v24m2-24v24" stroke="#b4a57b" stroke-width=".85"/>`;
+          }
+          return `<g transform="translate(${x} ${y}) scale(${s})"><path d="m0-4 47-17L95-4v5H0Z" fill="#6e6851"/><path d="m7-5 40-12L86-5Z" fill="#a89b75"/><path d="M0-3h95m-91 4h87" stroke="#d3bb89" stroke-width="1.7"/>${columns}<path d="M3 28h89v3h4v3H0v-3h3z" fill="#797259"/></g>`;
+        }
+        const mountains = [
+          [
+            '#b2a183',
+            'M-20 177 59 133 105 145 179 110 203 116 242 104 296 139 343 114 385 124 453 88 483 103 526 78 568 103 597 97 638 111 714 74 776 108 820 89V330H-20Z',
+          ],
+          [
+            '#9b9177',
+            'M-10 153 38 132 72 139 116 115 148 121 184 144 225 136 304 174 364 150 398 142 424 147 475 119 506 117 554 133 588 133 640 111 683 121 755 96 815 108V330H-10Z',
+          ],
+          [
+            '#83826c',
+            'M-10 146Q57 141 103 161T201 175L237 167 291 185 360 174 399 183 444 169 506 157 555 163 621 140 669 147 741 132 810 143V330H-10Z',
+          ],
+          [
+            '#646c57',
+            'M-10 170Q50 143 122 173T228 194Q303 211 366 195T489 183Q544 178 603 159T711 157Q766 145 810 150V330H-10Z',
+          ],
+        ];
+        let ridges = mountains
+          .map(
+            ([fill, d], i) =>
+              `<path d="${d}" fill="${fill}"/><path d="${d}" fill="url(#hatch${i % 2})" opacity=".29"/>`,
+          )
+          .join('');
+        let distTrees = '',
+          marks = '',
+          clouds = '',
+          rays = '',
+          stones = '',
+          grass = '';
+        for (let i = 0; i < 105; i++) {
+          const x = rand() * 810,
+            y = 177 + 13 * Math.sin(x / 135) + 6 * Math.cos(x / 53);
+          distTrees += cypress(x, y, 3 + rand() * 12, '#666e58');
+        }
+        for (let i = 0; i < 40; i++) {
+          const x = rand() * 800,
+            y = 18 + rand() * 130,
+            w = 8 + rand() * 62;
+          clouds += `<path d="M${x} ${y}q${w * 0.45} -1.6 ${w} -1" stroke="#e9cda2" stroke-opacity=".57"/>`;
+        }
+        for (let i = 0; i < 76; i++) {
+          const a = (i * Math.PI) / 38;
+          const r = 81 + rand() * 3,
+            R = r + 5 + rand() * 19;
+          rays += `<path d="M${441 + r * Math.cos(a)} ${108 + r * Math.sin(a)}L${441 + R * Math.cos(a)} ${108 + R * Math.sin(a)}" stroke="#f8dca6" opacity=".54" stroke-width=".7"/>`;
+        }
+        for (let i = 0; i < 152; i++) {
+          const y = 188 + rand() * 149,
+            x = rand() * 817,
+            w = rand() * 25 + 2;
+          marks += `<path d="M${x} ${y}q${w * 0.37} -3 ${w} -2" stroke="#c3ae7e" opacity="${(0.12 + rand() * 0.24).toFixed(2)}" fill="none" stroke-width="${(0.5 + rand()).toFixed(2)}"/>`;
+        }
+        for (let i = 0; i < 65; i++) {
+          const x = 270 + rand() * 365,
+            y = 230 + rand() * 110;
+          stones += `<path d="m${x} ${y} ${rand() * 6 + 2} -1.3 ${rand() * 4 + 2} 1z" fill="#5b5943" opacity=".45"/>`;
+        }
+        for (let i = 0; i < 72; i++) {
+          const x = rand() < 0.52 ? rand() * 198 : 586 + rand() * 220,
+            y = 271 + rand() * 76,
+            h = 3 + rand() * 14;
+          grass += `<path d="M${x - 4} ${y - 1}l-1 -${h * 0.5} 5 ${h * 0.65} -2 -${h} 4 ${h * 0.83} 4 -${h * 0.52} -2 ${h * 0.72}z" fill="#373f30" opacity=".78"/>`;
+        }
+        const road =
+          'M635 176C604 183 625 184 640 187S669 194 636 204C605 214 494 214 474 226S516 245 490 260C463 276 379 285 333 330H592C617 295 568 279 540 267S544 246 523 232C506 222 594 218 639 208S673 191 650 186Q627 181 644 176Z';
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Стоик на дороге к античному храму среди кипарисов и гор">
+      <defs><linearGradient id="sky" x2=".28" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="${sky}"/><stop offset="1" stop-color="${horizon}"/></linearGradient>
+      <pattern id="hatch0" width="5" height="6" patternUnits="userSpaceOnUse"><path d="m-2 5 6-4m-1 7 5-4" stroke="#514d3c" stroke-width=".65" fill="none"/></pattern>
+      <pattern id="hatch1" width="7" height="5" patternUnits="userSpaceOnUse"><path d="m-2 4 7-2m0 5 6-2" stroke="#4d4d40" stroke-width=".65"/></pattern>
+      <pattern id="cloth" width="4" height="5" patternUnits="userSpaceOnUse"><path d="m0 4 2-4" stroke="#d2af77" stroke-opacity=".26" stroke-width=".55"/></pattern>
+      <filter id="grain" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+      <clipPath id="road-clip"><path d="${road}"/></clipPath></defs>
+      <rect width="800" height="330" fill="url(#sky)"/>${clouds}${rays}<circle cx="441" cy="108" r="75" fill="#efcb8d"/><circle cx="441" cy="108" r="79" fill="none" stroke="#e6c690" stroke-width=".9"/>
+      ${ridges}${distTrees}${temple(603, 145, 0.8 + level * 0.025)}
+      <g fill="none" stroke="#716650" stroke-width="1.5" stroke-linecap="round"><path d="M233 70q5-2 9 3 4-6 10-7m-30 14q4-1 6 2 2-4 6-4m347-29q4-2 7 1 2-4 7-5"/></g>
+      <path d="M0 190q77-15 145 2t121 14q103-15 169 3t152-16q53-21 110-18t103-19v174H0Z" fill="#798068"/>
+      <path d="M0 204q77-26 135-12t147 32q97-17 163-1t167-24q72-27 188-26v157H0Z" fill="#606b54"/>
+      <path d="M0 207q61-34 155 2t159 28q99-25 210-5t173-25q58-18 113-20v143H0Z" fill="#495540"/>
+      <path d="M0 208q95-6 174 31t195 17q101-23 189-8t147-13q65-25 105-21v116H0Z" fill="#59634a"/>
+      <path d="M0 267q95-53 204-16t209 20q89-21 167-8t134-9q54-14 96-12v88H0Z" fill="#49533c"/>
+      ${marks}<path d="${road}" fill="#b3a17a"/><path d="${road}" fill="url(#hatch1)" opacity=".32"/><g clip-path="url(#road-clip)">${stones}</g>
+      ${cypress(68, 225, 164, '#3b4637')}${cypress(43, 226, 123, '#49523f')}${cypress(97, 218, 87, '#4e5844')}${cypress(163, 221, 69, '#535d47')}${cypress(184, 216, 51, '#5d674f')}
+      ${cypress(704, 195, 43, '#505a45')}${cypress(719, 191, 60, '#4b5541')}${cypress(736, 192, 47, '#58614a')}${cypress(572, 192, 32, '#5a614a')}
+      <path d="M0 267q62-25 128-10t98 30q-113-26-226 28Z" fill="#3c4834"/>
+      <g transform="translate(390 73) scale(1.02)"><ellipse cx="22" cy="217" rx="57" ry="5" fill="#4a4937" opacity=".46"/><g class="walker">${figureArt(level)}</g></g>
+      <path d="M0 304q67-26 132-16t115 36l25 6H0ZM800 267q-70 3-113 31t-71 32h184z" fill="#37432f"/>${grass}
+      ${cypress(778, 260, 116, '#394733')}${cypress(805, 253, 153, '#313e30')}
+      <rect width="800" height="330" filter="url(#grain)" opacity=".145" style="mix-blend-mode:multiply" pointer-events="none"/></svg>`;
+      }
+      function figureArt(level) {
+        const cloth = ['#a58658', '#a78c63', '#95845c', '#8d8770', '#a49169', '#bd9d65'][level];
+        const cloak =
+          level >= 2
+            ? `<path d="M19 48Q-1 56-3 78c-4 28-14 50-25 63 18 13 34 8 48 2l13-83Z" fill="${level >= 4 ? '#735c43' : '#5b6350'}" stroke="#3b3e31" stroke-width="2"/><path d="M9 65q-5 46-23 69m18-47q-6 37-16 51" fill="none" stroke="#b39a69" stroke-width="1.4"/>`
+            : '';
+        const staff =
+          level >= 1
+            ? '<path d="m73 214 1-146q-1-12 5-18" fill="none" stroke="#423e2d" stroke-width="4" stroke-linecap="round"/><path d="m74 207 1-137" stroke="#bd9b62" stroke-width="1"/>'
+            : '';
+        const wreath =
+          level >= 4
+            ? '<g fill="#c6a755" stroke="#383e2c" stroke-width=".8"><path d="M18 22q10-11 24-11" fill="none" stroke="#ad924c" stroke-width="2"/><path d="M21 19q-9-1-6-8 7 1 6 8Zm4-4q-7-4-3-10 6 4 3 10Zm5-2q-4-7 1-9 4 5-1 9Zm5-2q1-8 8-8 0 6-8 8Zm-8 5q6-5 11-1-5 6-11 1Z"/></g>'
+            : '';
+        return `<g stroke-linecap="round" stroke-linejoin="round">${cloak}${staff}
+      <g fill="#847454" stroke="#3c3b2e" stroke-width="2.1"><path d="m1 143 21 3-12 38-15 19-4 10-9-4 7-17 9-17Z"/><path d="m21 141 22-2-2 33 8 30 3 8-10 3-13-30-8-16Z"/></g>
+      <g fill="#4b4634" stroke="#35372d" stroke-width="1.6"><path d="m-18 206 11 4 4 3 10 1q5 4 0 5l-20-2-10-5z"/><path d="m40 209 11-3q3 5 10 6l9 1q4 4-1 5H43Z"/></g>
+      <path d="m-13 194 8 4m-11 1 8 4m44-11 9-3m-8 9 10-4m-9 10 10-4" stroke="#493e2b" stroke-width="2.5"/>
+      <path d="M19 36q2 12-6 17l6 17 20-6 2-12q-10-3-8-15Z" fill="#a18b64" stroke="#403d30" stroke-width="2"/>
+      <path d="M16 48Q4 47-2 63c-5 15-3 37-6 56l-12 35q21 13 43 7l19-5 7-11-8-38q-6-20 3-43-3-12-11-13l-6 13Z" fill="${cloth}" stroke="#3f4030" stroke-width="2.4"/>
+      <path d="M21 50Q6 56 1 78q13 17 32 23l8 40-10 16-13 3 4-42Q9 109-1 95q-1 31-13 55 12-30 10-61-4-30 17-41Z" fill="#655f48"/>
+      <path d="M11 53Q-3 65-1 87q13 26 35 31l6 17m-28-78Q0 71 3 85q12 19 29 25M7 92q9 16 24 21m-7 9-6 33m15-34-4 30m-25-49-7 43m14-34-9 43m-20-2q17 8 33 6" fill="none" stroke="#484a39" stroke-width="1.55"/>
+      <path d="M15 54Q3 64 4 76q9 16 26 22M0 93q5 17 17 25m-6 3-7 28m32-22 4 17m-57 9q13 6 23 5" fill="none" stroke="#d4b784" stroke-width="1.65"/>
+      <path d="M16 52Q1 57-3 80q-1 28-10 59l-5 14q24 12 56 0l6-9-9-41 6-37Z" fill="url(#cloth)"/>
+      <path d="M35 58q10 2 12 16l3 15 13 2 7-4 5 1 2 3-3 5-6 1-4-1-19 2q-7-1-9-7l-6-15Z" fill="#a18a62" stroke="#403e2e" stroke-width="1.9" transform="${level >= 3 ? 'rotate(-9 35 60)' : ''}"/>
+      <path d="M31 54q13-2 17 16l-3 8-12-1-7-10Z" fill="${cloth}" stroke="#4c4a36" stroke-width="1.6"/>
+      <path d="M34 59q7 6 8 13m-4 20 7 3m5-2 12-.4" fill="none" stroke="#c6ab7e" stroke-width="1.3"/>
+      ${level === 0 || level >= 3 ? '<g transform="rotate(-16 67 91)"><rect x="59" y="85" width="22" height="7" rx="2" fill="#d2bc8e" stroke="#524c37" stroke-width="1.4"/><ellipse cx="81" cy="88.5" rx="2" ry="3.5" fill="#8a7858"/></g>' : ''}
+      <path d="M16 20q-1-15 13-16 11 0 14 9l-1 5 4 8-4 2-1 9-7 6-9-2-5-8-5-4Z" fill="#b19a73" stroke="#424033" stroke-width="1.75"/>
+      <path d="M14 26q-5-1-3-6-4-2-1-6-2-5 3-6 0-5 5-4 3-5 8-2 5-4 9 0 6-1 7 4 6 1 3 6l-7 1-5-1-3 5-4-2-1 6-6 4-1 7-5-2Z" fill="#474738" stroke="#393a2d" stroke-width="1.35"/>
+      <path d="M25 25q3-5 5 2l3 3 4-1 4-4 3 2-2 6-1 6-5 7-8-3-6-8-3-6 2-6Z" fill="#54513e" stroke="#454334" stroke-width=".9"/>
+      <path d="m35 18 6 .8m-3 2 2-.5m-2 14 4-2M16 12q-4-4 1-6m1 9q1-5 5-4m1-5q2-3 5-1m0 7 4-3m-5 22 3 7m2-5 2 5" fill="none" stroke="#797559" stroke-width="1.2"/>${wreath}
+      ${level === 5 ? '<path d="M17 51Q4 59 2 77q13 17 30 21" fill="none" stroke="#e4bc6c" stroke-width="4"/><circle cx="17" cy="53" r="4" fill="#daa94c" stroke="#5d5036"/>' : ''}</g>`;
+      }
+
+      function toast(message, medal = false) {
+        clearTimeout(toastTimer);
+        const notice = $('toast');
+        notice.classList.toggle('unlocked', medal);
+        notice.textContent = message;
+        if (medal) notice.insertAdjacentHTML('afterbegin', icon('medal'));
+        toastTimer = setTimeout(() => ($('toast').textContent = ''), 5800);
+      }
+      function showDialog(title, body, day = '') {
+        dialogDay = day;
+        $('dialog-title').textContent = title;
+        $('dialog-body').replaceChildren();
+        if (typeof body === 'string') $('dialog-body').innerHTML = body;
+        else $('dialog-body').append(body);
+        if (!$('dialog').open) $('dialog').showModal();
+        $('close').focus({ preventScroll: true });
+      }
+      function closeDialog() {
+        if ($('dialog').open) $('dialog').close();
+      }
+      $('close').onclick = closeDialog;
+      $('dialog').addEventListener('click', (e) => {
+        if (e.target !== $('dialog')) return;
+        const rect = $('dialog').getBoundingClientRect();
+        if (
+          e.clientX < rect.left ||
+          e.clientX > rect.right ||
+          e.clientY < rect.top ||
+          e.clientY > rect.bottom
+        )
+          closeDialog();
+      });
+      function report(error) {
+        toast(error.message || 'Не удалось сохранить изменения. Проверьте доступ к хранилищу.');
+      }
+      function formatShort(key) {
+        return dateOf(key).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+      }
+      function safePhoto(url) {
+        return typeof url === 'string' && /^data:image\/(?:jpeg|png|webp);base64,[a-z0-9+/=\s]+$/i.test(url);
+      }
+      function setTab(to, scroll = true) {
+        if (!['today', 'calendar', 'stats'].includes(to)) to = 'today';
+        tab = to;
+        for (const id of ['today', 'calendar', 'stats']) $(id).hidden = id !== to;
+        document.querySelectorAll('.nav-item').forEach((button) => {
+          if (button.dataset.tab === to) button.setAttribute('aria-current', 'page');
+          else button.removeAttribute('aria-current');
+        });
+        render();
+        if (scroll) window.scrollTo(0, 0);
+      }
+      function navigate(to) {
+        if (location.hash.slice(1) === to) setTab(to);
+        else location.hash = to;
+      }
+      document
+        .querySelectorAll('[data-tab]')
+        .forEach((button) => (button.onclick = () => navigate(button.dataset.tab)));
+      window.addEventListener('hashchange', () => setTab(location.hash.slice(1)));
+      $('all-awards').onclick = () => {
+        if (location.hash !== '#stats') history.pushState(null, '', '#stats');
+        setTab('stats');
+        $('awards-section').scrollIntoView({ block: 'start' });
+      };
+      function render() {
+        const key = nowKey(),
+          date = new Date();
+        if (renderedDay && renderedDay !== key && shownMonth === renderedDay.slice(0, 7))
+          shownMonth = key.slice(0, 7);
+        renderedDay = key;
+        $('date').textContent = date
+          .toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+          .replace(/\s?г\.$/, '');
+        const hour = date.getHours();
+        const greeting =
+          hour < 5 ? 'Доброй ночи' : hour < 12 ? 'Доброе утро' : hour < 18 ? 'Добрый день' : 'Добрый вечер';
+        $('page-title').textContent = {
+          today: `${greeting}, путник`,
+          calendar: 'Календарь чтения',
+          stats: 'Статистика чтения',
+        }[tab];
+        if (tab === 'today') renderToday(key);
+        if (tab === 'calendar') renderCalendar(key);
+        if (tab === 'stats') renderStats(key);
+        if ($('dialog').open && dialogDay) {
+          if (!state.days[dialogDay]) closeDialog();
+          else if ($('undo') && dialogDay !== key) $('undo').hidden = true;
+        }
+      }
+      function renderToday(key) {
+        const count = series(state.days, key),
+          level = milestones.filter((n) => state.record >= n).length;
+        if (artLevel !== level) {
+          $('scene').innerHTML = landscape(level);
+          artLevel = level;
+        }
+        $('hero-name').textContent = names[level];
+        $('level').textContent = 'Уровень ' + romans[level];
+        const [quote, book] = quoteFor(key);
+        $('quote').textContent = quote;
+        $('source').textContent = `Марк Аврелий · Книга ${book}`;
+        $('count').textContent = count;
+        $('unit').textContent = `${daysWord(count)} подряд`;
+        $('record').textContent = `Рекорд ${state.record}`;
+        const target = milestones.find((n) => n > count),
+          goal = target || 100,
+          remaining = goal - count;
+        $('goal').textContent = target
+          ? `До новой медали: ${remaining} ${daysWord(remaining)}`
+          : 'Все вехи пройдены';
+        $('fraction').textContent = `${Math.min(count, goal)} / ${goal}`;
+        $('progress').firstElementChild.style.width = `${Math.min((count / goal) * 100, 100)}%`;
+        $('progress').setAttribute('aria-valuenow', Math.min(count, goal));
+        $('progress').setAttribute('aria-valuemax', goal);
+        $('goal-caption').textContent = target
+          ? `Медаль «${names[milestones.indexOf(goal) + 1]}» · ${goal} дней подряд`
+          : 'Открыта медаль «Мудрец»';
+        const start = monday(key),
+          end = offset(start, 6);
+        $('week-range').textContent =
+          `${start.slice(0, 7) === end.slice(0, 7) ? dateOf(start).getDate() : formatShort(start)} — ${formatShort(end)}`;
+        $('week').innerHTML = weekdays
+          .map((label, i) => {
+            const day = offset(start, i),
+              done = !!state.days[day],
+              past = day < key;
+            const status = done ? 'отмечено' : past ? 'пропущено' : day === key ? 'сегодня' : 'впереди';
+            return `<div class="week-day ${done ? 'done' : past ? 'missed' : ''} ${day === key ? 'current' : ''}" title="${formatShort(day)}, ${status}" aria-label="${formatShort(day)}, ${status}"><span class="day-dot">${done ? icon('check') : past ? icon('minus') : ''}</span><span>${label}</span></div>`;
+          })
+          .join('');
+        const entry = state.days[key];
+        $('mark').hidden = $('photo-hint').hidden = !!entry;
+        $('mark').disabled = loading || !!entry;
+        $('mark').querySelector('span').textContent = loading
+          ? 'Сохраняем страницу…'
+          : 'Отметить чистый день';
+        $('checked').hidden = !entry;
+        if (entry) {
+          $('checked').innerHTML =
+            `<strong>Сегодня отмечено<small>Открыть страницу</small></strong>${icon('right')}`;
+          if (safePhoto(entry.photo)) {
+            const img = new Image();
+            img.src = entry.photo;
+            img.alt = 'Снимок страницы';
+            $('checked').prepend(img);
+          }
+        }
+        $('reminder').querySelector('span').textContent = state.settings.remind
+          ? `Напоминание в ${state.settings.time} включено`
+          : `Напомнить в ${state.settings.time}`;
+        $('miles').innerHTML = milestones
+          .map(
+            (n) =>
+              `<span class="mile ${state.record >= n ? 'earned' : ''}" title="${state.record >= n ? 'Получена медаль' : 'Нужна серия'} · ${n} дней">${icon('medal')}${n} дней</span>`,
+          )
+          .join('');
+        $('share').hidden = !entry?.newRecord;
+        if (entry?.newRecord) prepareShare(key, count, level);
+      }
+      function renderCalendar(key) {
+        const first = shownMonth + '-01',
+          date = dateOf(first);
+        const length = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+        $('month-name').textContent = date
+          .toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' })
+          .replace(/\s?г\.$/, '');
+        $('month-now').hidden = shownMonth === key.slice(0, 7);
+        let html = weekdays.map((day) => `<div class="cal-head">${day}</div>`).join('');
+        html += '<span aria-hidden="true"></span>'.repeat((date.getDay() + 6) % 7);
+        for (let i = 1; i <= length; i++) {
+          const day = `${shownMonth}-${pad(i)}`,
+            logged = !!state.days[day],
+            today = day === key;
+          const style = logged ? 'logged' : day < key ? 'past' : day > key ? 'future' : '';
+          const label = `${formatShort(day)}${today ? ', сегодня' : ''}, ${logged ? 'отмечено' : day < key ? 'пропущено' : day > key ? 'впереди' : 'ещё не отмечено'}`;
+          html += `<button class="cal-day ${style} ${today ? 'today' : ''}" ${logged ? `data-day="${day}"` : 'disabled'} aria-label="${label}" title="${label}" ${today ? 'aria-current="date"' : ''}>${i}${logged ? icon('check') : ''}</button>`;
+        }
+        $('month-grid').innerHTML = html;
+      }
+      function moveMonth(step) {
+        const date = dateOf(shownMonth + '-01');
+        date.setMonth(date.getMonth() + step);
+        shownMonth = keyOf(date).slice(0, 7);
+        render();
+      }
+      $('month-prev').onclick = () => moveMonth(-1);
+      $('month-next').onclick = () => moveMonth(1);
+      $('month-now').onclick = () => {
+        shownMonth = nowKey().slice(0, 7);
+        render();
+      };
+      function renderStats(key) {
+        const total = Object.keys(state.days).length,
+          from = offset(key, -29);
+        const recent = Object.keys(state.days).filter((k) => k >= from && k <= key).length;
+        const metrics = [
+          ['book', 'Чистых дней', total],
+          ['chart', 'За последние 30 дней', Math.round((recent / 30) * 100) + '%'],
+          ['trophy', 'Рекорд серии', state.record],
+        ];
+        $('metrics').innerHTML = metrics
+          .map(
+            ([img, label, n]) =>
+              `<div class="metric card"><span>${icon(img)}${label}</span><strong>${n}</strong></div>`,
+          )
+          .join('');
+        const first = offset(monday(key), -19 * 7);
+        let html = '';
+        for (let i = 0; i < 140; i++) {
+          const day = offset(first, i),
+            logged = !!state.days[day];
+          const label = `${dayFormat.format(dateOf(day))}, ${logged ? 'отмечено' : day > key ? 'впереди' : 'без отметки'}`;
+          html += logged
+            ? `<button class="heat-cell logged ${day === key ? 'today' : ''}" data-day="${day}" aria-label="${label}" title="${label}"></button>`
+            : `<span class="heat-cell ${day === key ? 'today' : day > key ? 'future' : ''}" title="${label}"></span>`;
+        }
+        $('heat').innerHTML = html;
+        $('heat-period').textContent = `${formatShort(first)} — ${formatShort(key)}`;
+        $('awards-total').textContent = `${state.achievements.length} из ${awards.length}`;
+        $('awards').innerHTML = awards
+          .map(([id, name, condition, img]) => {
+            const got = state.achievements.includes(id);
+            return `<div class="award ${got ? 'earned' : ''}" aria-label="${got ? 'Получено' : 'Заблокировано'}: ${name}. ${condition}"><span class="award-medal">${icon(img)}</span><div><strong>${name}</strong><small>${condition}</small></div></div>`;
+          })
+          .join('');
+      }
+      function openPhoto(day) {
+        const entry = state.days[day];
+        if (!entry) return;
+        const body = document.createElement('div');
+        if (safePhoto(entry.photo)) {
+          const img = new Image();
+          img.src = entry.photo;
+          img.className = 'photo-preview';
+          img.alt = 'Прочитанная страница за ' + dayFormat.format(dateOf(day));
+          body.append(img);
+        } else {
+          const p = document.createElement('p');
+          p.textContent = 'Фото удалено из архива. Отметка дня сохранена.';
+          body.append(p);
+        }
+        if (day === nowKey()) {
+          const button = document.createElement('button');
+          button.id = 'undo';
+          button.className = 'danger-btn modal-actions';
+          button.textContent = 'Снять отметку';
+          button.onclick = () => confirmUndo(day);
+          body.append(button);
+        }
+        showDialog(dayFormat.format(dateOf(day)), body, day);
+      }
+      function confirmUndo(day) {
+        showDialog(
+          'Снять отметку?',
+          `<p>Сегодняшнее фото будет удалено. Серия и медали будут пересчитаны. До конца дня можно добавить страницу снова.</p><div class="modal-actions"><button class="soft-btn" id="keep">Оставить</button><button class="danger-btn" id="remove">Снять отметку</button></div>`,
+          day,
+        );
+        $('keep').onclick = () => openPhoto(day);
+        $('remove').onclick = async () => {
+          try {
+            await mutate((next) => {
+              if (day !== nowKey()) throw new Error('Снять отметку можно только в тот же день.');
+              delete next.days[day];
+            });
+            closeDialog();
+            refreshTimers();
+            toast('Отметка снята');
+          } catch (error) {
+            report(error);
+          }
+        };
+      }
+      $('checked').onclick = () => openPhoto(nowKey());
+      for (const id of ['month-grid', 'heat'])
+        $(id).onclick = (e) => {
+          const button = e.target.closest('[data-day]');
+          if (button) openPhoto(button.dataset.day);
+        };
+
+      // Сначала проверяем, что файл декодируется, затем уменьшаем его до 800 px и записываем JPEG.
+      function loadImage(url) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () =>
+            reject(new Error('Не удалось открыть снимок. Выберите фото в формате JPEG, PNG или WebP.'));
+          img.src = url;
+        });
+      }
+      async function compress(file) {
+        const url = URL.createObjectURL(file);
+        try {
+          const img = await loadImage(url);
+          const scale = Math.min(1, 800 / Math.max(img.naturalWidth, img.naturalHeight));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+          canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const jpeg = canvas.toDataURL('image/jpeg', 0.7);
+          if (!jpeg.startsWith('data:image/jpeg;base64,')) throw new Error('Браузер не смог сжать снимок.');
+          return jpeg;
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      }
+      function prepSound() {
+        if (!state.settings.sound) return;
+        try {
+          const Audio = window.AudioContext || window.webkitAudioContext;
+          if (Audio && !audioContext) audioContext = new Audio();
+          audioContext?.resume().catch(() => {});
+        } catch {
+          /* Без WebAudio остальные эффекты продолжают работать. */
+        }
+      }
+      function chime() {
+        if (!state.settings.sound || audioContext?.state !== 'running') return;
+        [392, 493.88, 587.33].forEach((frequency, i) => {
+          const t = audioContext.currentTime + 0.12 * i,
+            osc = audioContext.createOscillator(),
+            gain = audioContext.createGain();
+          osc.frequency.value = frequency;
+          osc.type = 'sine';
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(0.038, t + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
+          osc.connect(gain);
+          gain.connect(audioContext.destination);
+          osc.onended = () => {
+            osc.disconnect();
+            gain.disconnect();
+          };
+          osc.start(t);
+          osc.stop(t + 0.72);
+        });
+      }
+      let animationId;
+      function confetti() {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const canvas = $('confetti'),
+          ctx = canvas.getContext('2d');
+        cancelAnimationFrame(animationId);
+        canvas.hidden = false;
+        canvas.width = innerWidth;
+        canvas.height = innerHeight;
+        const particles = Array.from({ length: 42 }, () => ({
+          x: innerWidth * (0.15 + Math.random() * 0.7),
+          y: -Math.random() * 190,
+          v: 1.9 + Math.random() * 2.9,
+          angle: Math.random() * 6,
+          color: ['#e5b878', '#ddd0ab', '#98ab89', '#ba8973'][Math.floor(Math.random() * 4)],
+        }));
+        const start = performance.now();
+        function draw(time) {
+          const dt = (time - start) / 16.67;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.globalAlpha = Math.max(0, 1 - (dt - 50) / 43);
+          for (const p of particles) {
+            ctx.save();
+            ctx.translate(p.x + Math.sin(dt * 0.042 + p.angle) * 23, p.y + p.v * dt + 0.023 * dt * dt);
+            ctx.rotate(p.angle + dt * 0.068);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-2, -4, 4, 8);
+            ctx.restore();
+          }
+          if (dt < 93) animationId = requestAnimationFrame(draw);
+          else canvas.hidden = true;
+        }
+        animationId = requestAnimationFrame(draw);
+      }
+      function isQuota(error) {
+        return (
+          error?.name === 'QuotaExceededError' ||
+          error?.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+          error?.code === 22
+        );
+      }
+      async function savePhoto(day, photo) {
+        let unlocked;
+        try {
+          await mutate((next) => {
+            if (day !== nowKey()) throw new Error('Наступил новый день. Выберите сегодняшнюю страницу.');
+            if (next.days[day]) throw new Error('Сегодня уже отмечено.');
+            const oldRecord = next.record,
+              previous = next.achievements;
+            next.days[day] = { photo, note: '', newRecord: false };
+            next.days[day].newRecord = series(next.days, day) > oldRecord;
+            updateAwards(next);
+            unlocked = awards.filter(([id]) => next.achievements.includes(id) && !previous.includes(id));
+          });
+        } catch (error) {
+          if (isQuota(error)) {
+            offerCleanup({ day, photo });
+            return;
+          }
+          throw error;
+        }
+        $('today').classList.remove('celebrate');
+        void $('today').offsetWidth;
+        $('today').classList.add('celebrate');
+        chime();
+        confetti();
+        if (typeof navigator.vibrate === 'function') navigator.vibrate(50);
+        const message = cheers[Math.floor(Math.random() * cheers.length)];
+        toast(
+          unlocked.length
+            ? `${message} ${unlocked.length === 1 ? 'Медаль' : 'Медали'}: ${unlocked.map((a) => '«' + a[1] + '»').join(', ')}.`
+            : message,
+          unlocked.length > 0,
+        );
+        if (unlocked.length) {
+          $('miles').classList.remove('earned-new');
+          void $('miles').offsetWidth;
+          $('miles').classList.add('earned-new');
+        }
+        refreshTimers();
+      }
+      let pickedDay = '';
+      $('mark').onclick = () => {
+        if (loading || state.days[nowKey()]) return;
+        pickedDay = nowKey();
+        prepSound();
+        $('camera').click();
+      };
+      $('camera').onchange = async () => {
+        const file = $('camera').files[0],
+          day = pickedDay || nowKey();
+        $('camera').value = '';
+        if (!file || loading) return;
+        loading = true;
+        render();
+        try {
+          await savePhoto(day, await compress(file));
+        } catch (error) {
+          report(error);
+        } finally {
+          loading = false;
+          render();
+        }
+      };
+      // Очистка удаляет только явно выбранный старый снимок. История и число страниц сохраняются.
+      function offerCleanup(pending = null) {
+        const old = Object.keys(state.days)
+          .sort()
+          .filter((day) => day < nowKey() && state.days[day]?.photo);
+        const body = document.createElement('div'),
+          p = document.createElement('p');
+        p.textContent = pending
+          ? 'Хранилище заполнено. Чтобы сохранить сегодняшнюю страницу, освободите место.'
+          : 'Здесь можно удалить старое фото, сохранив отметку, серию и медали.';
+        body.append(p);
+        if (old.length) {
+          const select = document.createElement('select');
+          select.className = 'time-input';
+          select.setAttribute('aria-label', 'Снимок для удаления');
+          for (const day of old) select.add(new Option(dayFormat.format(dateOf(day)), day));
+          body.append(select);
+          const preview = new Image();
+          preview.className = 'photo-preview';
+          preview.style.maxHeight = '22vh';
+          preview.alt = 'Снимок для удаления';
+          const refresh = () => {
+            if (safePhoto(state.days[select.value]?.photo)) preview.src = state.days[select.value].photo;
+          };
+          refresh();
+          select.onchange = refresh;
+          body.append(preview);
+          const actions = document.createElement('div');
+          actions.className = 'modal-actions';
+          const cancel = document.createElement('button');
+          cancel.className = 'soft-btn';
+          cancel.textContent = 'Отмена';
+          cancel.onclick = closeDialog;
+          const remove = document.createElement('button');
+          remove.className = 'danger-btn';
+          remove.textContent = pending ? 'Удалить фото и повторить' : 'Удалить это фото';
+          remove.onclick = async () => {
+            remove.disabled = true;
+            const day = select.value;
+            try {
+              await mutate((next) => {
+                if (day >= nowKey() || !next.days[day]?.photo)
+                  throw new Error('Архив уже изменился. Откройте его снова.');
+                next.days[day].photo = null;
+              });
+              closeDialog();
+              if (pending) await savePhoto(pending.day, pending.photo);
+              else toast('Фото удалено. Отметка дня сохранена.');
+            } catch (error) {
+              report(error);
+            } finally {
+              remove.disabled = false;
+            }
+          };
+          actions.append(cancel, remove);
+          body.append(actions);
+        } else {
+          const empty = document.createElement('p');
+          empty.textContent = pending
+            ? 'Старых фото для удаления нет. Освободите место в хранилище или попробуйте снимок меньшего размера.'
+            : 'В архиве пока нет фотографий за прошлые дни.';
+          body.append(empty);
+        }
+        showDialog(pending ? 'Нужно место для фото' : 'Архив фотографий', body);
+      }
+
+      function openSettings() {
+        showDialog(
+          'Настройки',
+          `<label class="setting">Звук при отметке<input id="sound" class="switch" type="checkbox" ${state.settings.sound ? 'checked' : ''}></label>
+      <label class="setting">Время напоминания<input id="reminder-time" class="time-input" type="time" required></label>
+      <div class="setting"><span>Уведомления</span><button class="text-btn" id="toggle-reminder">${state.settings.remind ? 'Отключить' : 'Включить'}</button></div>
+      <div class="setting"><span>Старые фотографии</span><button class="text-btn" id="archive">Открыть архив</button></div>`,
+        );
+        $('reminder-time').value = state.settings.time;
+        $('sound').onchange = async (e) => {
+          try {
+            await mutate((next) => {
+              next.settings.sound = e.target.checked;
+            });
+          } catch (error) {
+            report(error);
+            openSettings();
+          }
+        };
+        $('reminder-time').onchange = async (e) => {
+          const time = e.target.value;
+          if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return;
+          try {
+            await mutate((next) => {
+              next.settings.time = time;
+              next.settings.nextReminderDay = nowKey();
+            });
+            refreshTimers();
+          } catch (error) {
+            report(error);
+            openSettings();
+          }
+        };
+        $('toggle-reminder').onclick = () => reminderDialog(true);
+        $('archive').onclick = () => offerCleanup();
+      }
+      $('settings').onclick = openSettings;
+      function reminderDialog(fromSettings = false) {
+        const back = () => (fromSettings ? openSettings() : closeDialog());
+        if (state.settings.remind) {
+          showDialog(
+            'Ежедневное напоминание',
+            `<p>Если в ${state.settings.time} день ещё не отмечен, браузер напомнит о чтении. Время можно изменить в настройках.</p><div class="modal-actions"><button class="soft-btn" id="back">Оставить</button><button class="danger-btn" id="disable">Отключить</button></div>`,
+          );
+          $('back').onclick = back;
+          $('disable').onclick = async () => {
+            try {
+              await mutate((next) => {
+                next.settings.remind = false;
+              });
+              refreshTimers();
+              back();
+              toast('Напоминание отключено');
+            } catch (error) {
+              report(error);
+            }
+          };
+          return;
+        }
+        if (!('Notification' in window) || !window.isSecureContext || Notification.permission === 'denied') {
+          const denied = 'Notification' in window && Notification.permission === 'denied';
+          showDialog(
+            'Уведомления недоступны',
+            `<p>${denied ? 'Разрешите уведомления в настройках этого сайта в браузере, затем включите напоминание снова.' : 'Для уведомлений откройте приложение по HTTPS или на localhost в браузере с поддержкой уведомлений. На iPhone запустите его с домашнего экрана.'}</p>`,
+          );
+          return;
+        }
+        showDialog(
+          'Напомнить о странице?',
+          `<p>Разрешите браузеру прислать уведомление в ${state.settings.time}, если день ещё не отмечен. При закрытой вкладке напоминание появится при следующем открытии.</p><div class="modal-actions"><button class="soft-btn" id="later">Позже</button><button class="primary" id="allow">${icon('bell')}Включить</button></div>`,
+        );
+        $('later').onclick = back;
+        $('allow').onclick = async () => {
+          try {
+            const permission =
+              Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+            if (permission !== 'granted') {
+              back();
+              toast(permission === 'denied' ? 'Браузер заблокировал уведомления' : 'Разрешение не получено');
+              return;
+            }
+            await mutate((next) => {
+              next.settings.remind = true;
+              next.settings.nextReminderDay = nowKey();
+            });
+            back();
+            toast('Напоминание включено');
+            refreshTimers();
+          } catch (error) {
+            report(error);
+          }
+        };
+      }
+      $('reminder').onclick = () => reminderDialog();
+      function deadline(day, time) {
+        const date = dateOf(day),
+          [h, m] = time.split(':').map(Number);
+        date.setHours(h, m, 0, 0);
+        return date.getTime();
+      }
+      // Закрытая вкладка не выполняет setTimeout. Сохраняем день ближайшего напоминания
+      // и при следующем открытии проверяем пропущенный срок. За один раз показываем одно уведомление.
+      let checking = false;
+      async function checkReminder() {
+        if (checking || !state.settings.remind) return;
+        checking = true;
+        async function check() {
+          const latest = readState(),
+            s = latest.settings,
+            now = Date.now(),
+            today = nowKey();
+          if (!s.remind || !('Notification' in window)) return;
+          if (Notification.permission !== 'granted') {
+            await mutate((next) => {
+              next.settings.remind = false;
+            });
+            return;
+          }
+          const due = s.nextReminderDay || today;
+          const mostRecent = now >= deadline(today, s.time) ? today : offset(today, -1);
+          if (due <= mostRecent) {
+            let missed = mostRecent;
+            while (missed >= due && latest.days[missed]) missed = offset(missed, -1);
+            const notify = missed >= due && missed > (s.lastNotice || '') && !latest.days[today];
+            if (notify) {
+              const options = {
+                body: 'Герой ждёт. Не забудь про страницу сегодня',
+                tag: 'chistye-dni-reading',
+              };
+              const registration =
+                location.protocol !== 'file:' && navigator.serviceWorker
+                  ? await navigator.serviceWorker.getRegistration().catch(() => null)
+                  : null;
+              if (registration?.active) await registration.showNotification('Чистые дни', options);
+              else new Notification('Чистые дни', options);
+            }
+            await mutate((next) => {
+              if (next.settings.remind && next.settings.time === s.time) {
+                next.settings.nextReminderDay = offset(mostRecent, 1);
+                if (notify) next.settings.lastNotice = missed;
+              }
+            });
+          }
+          clearTimeout(reminderTimer);
+          if (state.settings.remind) {
+            const nextDay = state.settings.nextReminderDay || today;
+            reminderTimer = setTimeout(
+              checkReminder,
+              Math.max(100, Math.min(86400000, deadline(nextDay, state.settings.time) - Date.now() + 80)),
+            );
+          }
+        }
+        try {
+          if (navigator.locks) await navigator.locks.request(STORE + '.notification', check);
+          else await check();
+        } catch {
+          toast('Браузер не смог показать напоминание. Проверьте разрешение на уведомления.');
+        } finally {
+          checking = false;
+        }
+      }
+      function refreshTimers() {
+        clearTimeout(midnightTimer);
+        clearTimeout(reminderTimer);
+        const midnight = new Date();
+        midnight.setHours(24, 0, 0, 80);
+        midnightTimer = setTimeout(
+          () => {
+            render();
+            refreshTimers();
+          },
+          Math.max(100, midnight - Date.now()),
+        );
+        if (state.settings.remind) checkReminder();
+      }
+      // Карточку готовим до нажатия кнопки: системный шаринг требует активного жеста пользователя.
+      let shareKey = '',
+        shareFile = null,
+        shareJob = null;
+      function wrapText(ctx, text, width) {
+        const lines = [];
+        let line = '';
+        for (const word of text.split(' ')) {
+          const candidate = line ? line + ' ' + word : word;
+          if (line && ctx.measureText(candidate).width > width) {
+            lines.push(line);
+            line = word;
+          } else line = candidate;
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+      async function shareImage(key, count, level) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1080;
+        canvas.height = 1080;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#22231e';
+        ctx.fillRect(0, 0, 1080, 1080);
+        const svg = landscape(level);
+        const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+        try {
+          const img = await loadImage(url);
+          ctx.drawImage(img, 0, 0, 1080, 445);
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+        ctx.fillStyle = '#b8b9a7';
+        ctx.font = '25px sans-serif';
+        ctx.fillText('ЧИСТЫЕ ДНИ', 68, 520);
+        ctx.fillStyle = '#e8bc7d';
+        ctx.font = '148px Georgia, serif';
+        ctx.fillText(String(count), 60, 685);
+        let adj = 'чистых';
+        if (daysWord(count) === 'день') adj = 'чистый';
+        ctx.fillStyle = '#f1eddf';
+        ctx.font = '48px Georgia, serif';
+        ctx.fillText(`${adj} ${daysWord(count)} подряд`, 68, 752);
+        ctx.fillStyle = '#696547';
+        ctx.fillRect(68, 795, 944, 2);
+        ctx.fillStyle = '#e0d9c6';
+        ctx.font = 'italic 35px Georgia, serif';
+        const [quote, book] = quoteFor(key);
+        wrapText(ctx, quote, 940).forEach((line, i) => ctx.fillText(line, 68, 860 + i * 43));
+        ctx.fillStyle = '#b9b5a2';
+        ctx.font = '23px sans-serif';
+        ctx.fillText(`Марк Аврелий · Книга ${book}`, 68, 1020);
+        const blob = await new Promise((resolve, reject) =>
+          canvas.toBlob(
+            (b) => (b ? resolve(b) : reject(new Error('Не удалось создать изображение.'))),
+            'image/png',
+          ),
+        );
+        return new File([blob], `Чистые дни — ${count}.png`, { type: 'image/png' });
+      }
+      function prepareShare(key, count, level) {
+        const signature = [key, count, level].join(':');
+        if (shareKey === signature) return;
+        shareKey = signature;
+        shareFile = null;
+        $('share').disabled = true;
+        shareJob = shareImage(key, count, level)
+          .then((file) => {
+            if (shareKey === signature) shareFile = file;
+          })
+          .catch(() => {
+            if (shareKey === signature) shareKey = '';
+          })
+          .finally(() => {
+            $('share').disabled = false;
+          });
+      }
+      function download(file) {
+        const link = document.createElement('a'),
+          url = URL.createObjectURL(file);
+        link.download = file.name;
+        link.href = url;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      }
+      $('share').onclick = async () => {
+        if (sharing) return;
+        sharing = true;
+        try {
+          if (!shareFile) {
+            prepareShare(nowKey(), series(state.days, nowKey()), artLevel);
+            await shareJob;
+          }
+          if (!shareFile) throw new Error('Не удалось подготовить карточку. Попробуйте ещё раз.');
+          const file = shareFile,
+            data = { files: [file], title: 'Чистые дни' };
+          if (navigator.share && navigator.canShare?.(data)) {
+            try {
+              await navigator.share(data);
+              return;
+            } catch (error) {
+              if (error.name === 'AbortError') return;
+            }
+          }
+          download(file);
+          toast('Карточка рекорда готова к скачиванию');
+        } catch (error) {
+          report(error);
+        } finally {
+          sharing = false;
+        }
+      };
+      function sync() {
+        try {
+          state = updateAwards(readState());
+          render();
+          refreshTimers();
+        } catch (error) {
+          report(error);
+        }
+      }
+      window.addEventListener('storage', (e) => {
+        if (e.key === STORE || e.key === null) sync();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) sync();
+      });
+      window.addEventListener('pageshow', sync);
+      window.addEventListener('focus', sync);
+      setTab(location.hash.slice(1), false);
+      refreshTimers();
+      if (storageIssue) toast('Хранилище недоступно. Проверьте настройки браузера.');
+      if ('serviceWorker' in navigator && location.protocol !== 'file:' && window.isSecureContext) {
+        navigator.serviceWorker
+          .register('./sw.js')
+          .catch(() => toast('Не удалось подготовить приложение для офлайн-запуска.'));
+      }
+    </script>
+  </body>
+</html>
